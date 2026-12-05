@@ -65,15 +65,6 @@ modules:
         - firefox-langpacks
         - ptyxis
 
-  - type: install-binary
-    source: local
-    binaries:
-      herdr: https://github.com/herdrdev/herdr/releases/latest/download/herdr-linux-x86_64
-      magpie:
-        url: https://github.com/yetone/magpie-releases/releases/latest/download/magpie-linux-amd64
-        icon: https://usemagpie.ai/img/icon-256.png
-      omp: https://github.com/can1357/oh-my-pi/releases/latest/download/omp-linux-x64
-
   - type: script
     scripts:
       - rime-ice.sh
