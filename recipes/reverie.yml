@@ -6,4 +6,116 @@ base-image: ghcr.io/ublue-os/silverblue-main
 image-version: 45
 
 modules:
-  - from-file: reverie-base.yml
+  - type: akmods
+    nvidia-driver: nvidia-open
+
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: nix
+    source: local
+    settings:
+      substituters:
+        - https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store
+        - https://mirror.sjtu.edu.cn/nix-channels/store
+        - https://cache.nixos.org
+      extra-substituters:
+        - https://nix-community.cachix.org
+      extra-trusted-public-keys:
+        - nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+
+  - type: dnf
+    repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+      keys:
+        - https://downloads.1password.com/linux/keys/1password.asc
+    install:
+      packages:
+        - fish
+        - gh
+        - terra-release
+        - starship
+        - ghostty
+        - xdg-terminal-exec
+        - zed
+        - neovim
+        - ripgrep
+        - atuin
+        - zoxide
+        - lazygit
+        - ibus-rime
+        - librime-lua
+        - tela-icon-theme
+        - gnome-tweaks
+        - webkit2gtk4.1
+        - direnv
+        - fuse-libs
+        - eza
+        - fastfetch
+        - du-dust
+        - duf
+        - fzf
+        - fd-find
+        - git-lfs
+        - tailscale
+        - localsend-bin
+        - zen-browser
+        - 1password
+        - 1password-cli
+        - https://github.com/SagerNet/sing-box/releases/download/v1.14.4/SFL-1.14.4-x86_64.rpm
+    remove:
+      packages:
+        - nvtop
+        - firefox
+        - firefox-langpacks
+        - ptyxis
+
+  - type: script
+    scripts:
+      - rime-ice.sh
+
+  - type: systemd
+    system:
+      enabled:
+        - tailscaled.service
+        - sing-box-daemon.service
+    user:
+      enabled:
+        - tailscale-systray.service
+
+  - type: hjem
+    source: local
+    flake: github:pelikanade/reverie
+
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        install:
+          - com.mattjakeman.ExtensionManager
+          - com.tencent.wemeet
+          - org.telegram.desktop
+
+  - type: gnome-extensions
+    install:
+      - 615 # AppIndicator and KStatusNotifierItem Support
+      - 3193 # Blur my Shell
+      - 517 # Caffeine
+      - 4839 # Clipboard History
+      - 6807 # System Monitor
+      - 307 # Dash to Dock
+
+  - type: gschema-overrides
+    include:
+      - zz1-gnome.gschema.override
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - FiraCode
+
+  - type: initramfs
+
+  - type: signing
