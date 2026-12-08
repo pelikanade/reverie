@@ -62,7 +62,7 @@ in
     (link ".config/fish/config.fish" ./fish/config.fish)
     (link ".config/fish/conf.d/plugins.fish" fishPluginLoader)
     (link ".config/starship.toml" ./starship.toml)
-    (link ".config/ghostty/config" ./ghostty/config)
+    (link ".config/kitty/kitty.conf" ./kitty/kitty.conf)
     # Zed writes its settings back from the UI, so they are copies, not links.
     (copy ".config/zed/settings.json" ./zed/settings.json)
     (copy ".config/zed/keymap.json" ./zed/keymap.json)
@@ -72,5 +72,13 @@ in
     (link ".config/lazygit/config.yml" ./lazygit/config.yml)
     (link ".config/atuin/config.toml" ./atuin/config.toml)
     (link ".config/nvim/init.lua" ./nvim/init.lua)
+    (link ".config/sway/config" ./sway/config)
+    (link ".config/kanshi/config" ./kanshi/config)
+    (link ".config/i3status-rust/config.toml" ./i3status-rust/config.toml)
+    (link ".config/rofi/config.rasi" ./rofi/config.rasi)
+    (link ".config/wlogout/layout" ./wlogout/layout)
+    # Fcitx5 configtool rewrites the profile file, so it is a copy, not a link.
+    (copy ".config/fcitx5/profile" ./fcitx5/profile)
+    (link ".local/share/fcitx5/rime/default.custom.yaml" ./fcitx5/rime/default.custom.yaml)
   ];
 }

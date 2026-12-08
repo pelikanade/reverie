@@ -2,5 +2,5 @@
 #
 # GIO (and therefore every app launched with Terminal=true) probes for
 # `xdg-terminal-exec` before its built-in fallback list, so this file is what
-# decides which terminal emulator GNOME hands off to.
-com.mitchellh.ghostty.desktop
+# decides which terminal emulator desktop launches hand off to.
+kitty.desktop

@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# Universal Blue "batteries-included" overlay for upstream Fedora Atomic images:
+# full multimedia codecs & VA-API acceleration (negativo17), hardware udev rules,
+# desktop GVFS/security-key QOL packages, and automatic bootc updates.
+modules:
+  - type: systemd
+    system:
+      masked:
+        - rpm-ostreed-automatic.timer
+      enabled:
+        - bootc-fetch-apply-updates.timer
+
+  # Swap Fedora's patent-encumbered stubs for full codecs & VA-API drivers.
+  - type: dnf
+    repos:
+      nonfree: negativo17
+    replace:
+      - from-repo: fedora-multimedia
+        skip-unavailable: true
+        packages:
+          - libva
+          - mesa-dri-drivers
+          - mesa-filesystem
+          - mesa-libEGL
+          - mesa-libGL
+          - mesa-libgbm
+          - mesa-va-drivers
+          - mesa-vulkan-drivers
+          - libheif
+          - libva-intel-media-driver
+          - intel-gmmlib
+          - intel-mediasdk
+          - old: ffmpeg-free
+            new: ffmpeg
+          - old: fdk-aac-free
+            new: libfdk-aac
+          - old: libavcodec-free
+            new: libavcodec
+    install:
+      packages:
+        - libopenjph
+        - repo: fedora-multimedia
+          skip-unavailable: true
+          packages:
+            - intel-vaapi-driver
+            - libva-utils
+            - pipewire-libs-extra
+            - heif-pixbuf-loader
+
+  # Install ffmpeg-libs in a separate step after ffmpeg-free -> ffmpeg swap completes.
+  - type: dnf
+    install:
+      packages:
+        - repo: fedora-multimedia
+          skip-unavailable: true
+          packages:
+            - ffmpeg-libs
+
+  # Hardware udev rules, desktop GVFS mounts, thumbnails, and U2F/YubiKey support.
+  - type: dnf
+    repos:
+      cleanup: true
+      copr:
+        - ublue-os/packages
+    install:
+      skip-unavailable: true
+      packages:
+        - ublue-os-udev-rules
+        - alsa-firmware
+        - ffmpegthumbnailer
+        - gvfs-fuse
+        - gvfs-mtp
+        - gvfs-nfs
+        - libratbag-ratbagd
+        - openssh-askpass
+        - pam-u2f
+        - pamu2fcfg
+        - solaar-udev
+        - yubikey-manager
+
+  - type: script
+    snippets:
+      # Remove the temporary negativo17 repo file after swapping multimedia packages.
+      - rm -f /etc/yum.repos.d/fedora-negativo17.repo

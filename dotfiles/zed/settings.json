@@ -41,7 +41,7 @@
     "terraform": true
   },
   "buffer_font_fallbacks": [
-    "Source Han Sans SC"
+    "Noto Sans CJK SC"
   ],
   "buffer_font_family": "FiraCode Nerd Font",
   "buffer_font_size": 15.0,
@@ -192,7 +192,7 @@
     "quick_actions": false
   },
   "ui_font_fallbacks": [
-    "Source Han Sans SC"
+    "Noto Sans CJK SC"
   ],
   "ui_font_family": "FiraCode Nerd Font",
   "ui_font_size": 16.0,

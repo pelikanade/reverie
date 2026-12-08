@@ -1,0 +1,69 @@
+[theme]
+theme = "native"
+[theme.overrides]
+idle_bg = "#000000"
+idle_fg = "#ffffff"
+info_bg = "#000000"
+info_fg = "#00ff00"
+good_bg = "#000000"
+good_fg = "#00ff00"
+warning_bg = "#000000"
+warning_fg = "#ffff00"
+critical_bg = "#000000"
+critical_fg = "#ff0000"
+
+[icons]
+icons = "none"
+
+[[block]]
+block = "custom"
+command = "printf 'Noa Virellia 🏳️‍⚧️ with Fedora Sericea 45'"
+format = "$text"
+interval = "once"
+
+[[block]]
+block = "net"
+format = "E: $ip ($speed_down.eng(w:1,prefix:K)/$speed_up.eng(w:1,prefix:K))"
+inactive_format = "E: down"
+[[block.click]]
+button = "left"
+cmd = "nm-connection-editor"
+
+[[block]]
+block = "cpu"
+interval = 2
+format = "CPU: $utilization.eng(w:1)"
+
+[[block]]
+block = "memory"
+format = "MEM: $mem_used_percents.eng(w:1)"
+warning_swap = 100
+critical_swap = 100
+
+[[block]]
+block = "memory"
+format = "SWP: $swap_used_percents.eng(w:1)"
+warning_mem = 100
+critical_mem = 100
+
+[[block]]
+block = "backlight"
+missing_format = ""
+format = "BL: $brightness.eng(w:1)"
+
+[[block]]
+block = "battery"
+missing_format = ""
+format = "BAT: $percentage.eng(w:1)"
+
+[[block]]
+block = "sound"
+format = "VOL: {$volume.eng(w:1)|MUTE}"
+[[block.click]]
+button = "left"
+cmd = "pavucontrol"
+
+[[block]]
+block = "time"
+interval = 5
+format = "$timestamp.datetime(f:'%Y-%m-%d %H:%M')"

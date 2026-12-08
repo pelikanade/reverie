@@ -1,0 +1,7 @@
+configuration {
+    modi: "drun,window";
+    font: "FiraCode Nerd Font Mono 10";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    terminal: "kitty";
+}
