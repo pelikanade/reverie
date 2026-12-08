@@ -2,8 +2,123 @@
 name: reverie
 description: the quiet workstation
 
-base-image: ghcr.io/ublue-os/silverblue-main
+base-image: quay.io/fedora/fedora-sway-atomic
 image-version: 45
 
 modules:
-  - from-file: reverie-base.yml
+  - type: akmods
+    nvidia-driver: nvidia-open
+
+  - from-file: ublue-batteries.yml
+
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: nix
+    source: local
+    settings:
+      substituters:
+        - https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store
+        - https://mirror.sjtu.edu.cn/nix-channels/store
+        - https://cache.nixos.org
+      extra-substituters:
+        - https://nix-community.cachix.org
+      extra-trusted-public-keys:
+        - nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+
+  - type: dnf
+    repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
+      keys:
+        - https://downloads.1password.com/linux/keys/1password.asc
+      copr:
+        - alternateved/i3status-rust
+        - yselkowitz/nwg-shell
+    install:
+      packages:
+        - fish
+        - gh
+        - just
+        - terra-release
+        - starship
+        - kitty
+        - xdg-terminal-exec
+        - zed
+        - neovim
+        - ripgrep
+        - atuin
+        - zoxide
+        - lazygit
+        - fcitx5
+        - fcitx5-rime
+        - librime-lua
+        - cliphist
+        - satty
+        - autotiling
+        - i3status-rust
+        - wlogout
+        - blueman
+        - network-manager-applet
+        - wdisplays
+        - papirus-icon-theme-dark
+        - direnv
+        - fuse-libs
+        - eza
+        - fastfetch
+        - du-dust
+        - duf
+        - fzf
+        - fd-find
+        - git-lfs
+        - tailscale
+        - localsend-bin
+        - zen-browser
+        - 1password
+        - 1password-cli
+        - https://github.com/SagerNet/sing-box/releases/download/v1.14.4/SFL-1.14.4-x86_64.rpm
+    remove:
+      packages:
+        - firefox
+        - firefox-langpacks
+        - foot
+
+  - type: script
+    scripts:
+      - rime-ice.sh
+    snippets:
+      # Sway refuses to launch on the NVIDIA driver without --unsupported-gpu.
+      - sed -i 's|^Exec=\(.*sway\)$|Exec=\1 --unsupported-gpu|' /usr/share/wayland-sessions/sway.desktop
+      # Swaybar uses StatusNotifierItem rather than XEmbed for tray icons.
+      - sed -i 's|^Exec=nm-applet$|Exec=nm-applet --indicator|' /etc/xdg/autostart/nm-applet.desktop
+
+  - type: systemd
+    system:
+      enabled:
+        - tailscaled.service
+        - sing-box-daemon.service
+    user:
+      enabled:
+        - tailscale-systray.service
+
+  - type: hjem
+    source: local
+    flake: github:pelikanade/reverie
+
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        install:
+          - com.tencent.wemeet
+          - org.telegram.desktop
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - FiraCode
+
+  - type: initramfs
+
+  - type: signing

@@ -1,0 +1,11 @@
+# parallax (dual monitor desk setup)
+# Workspace 1 stays on the Odyssey; one swaymsg assigns it before focusing.
+profile desk {
+    output "MKG MK-165Q32s 24G97P73LKZ4" enable mode 2560x1440@165.003Hz position 0,0 scale 1.0 transform 270
+    output "Samsung Electric Company Odyssey G70D H1AK500000" enable mode 3840x2160@120Hz position 1440,416 scale 1.333333
+    exec swaymsg 'workspace 1 output "Samsung Electric Company Odyssey G70D H1AK500000", focus output "Samsung Electric Company Odyssey G70D H1AK500000"'
+}
+
+profile fallback-single {
+    output * enable
+}
