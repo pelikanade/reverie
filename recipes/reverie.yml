@@ -95,8 +95,14 @@ modules:
       - scope: system
         install:
           - com.mattjakeman.ExtensionManager
-          - com.tencent.wemeet
           - org.telegram.desktop
+      - scope: system
+        repo:
+          url: https://pelikanade.github.io/com.larksuite.suite/lark.flatpakrepo
+          name: lark
+          title: Lark Flatpak Repository
+        install:
+          - com.larksuite.suite
 
   - type: gnome-extensions
     install:
