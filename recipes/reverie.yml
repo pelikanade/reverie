@@ -49,6 +49,7 @@ modules:
         - ibus-rime
         - librime-lua
         - tela-icon-theme
+        - loupe
         - gnome-tweaks
         - webkit2gtk4.1
         - direnv
