@@ -72,5 +72,14 @@ in
     (link ".config/lazygit/config.yml" ./lazygit/config.yml)
     (link ".config/atuin/config.toml" ./atuin/config.toml)
     (link ".config/nvim/init.lua" ./nvim/init.lua)
+    # fcitx5's settings write these back, so they are copies.
+    (copy ".config/fcitx5/config" ./fcitx5/config)
+    (copy ".config/fcitx5/conf/classicui.conf" ./fcitx5/classicui.conf)
+    (link ".local/bin/fcitx5-cosmic-theme" ./fcitx5/cosmic-theme.py)
+    (link ".config/systemd/user/fcitx5-cosmic-theme.service" ./fcitx5/fcitx5-cosmic-theme.service)
+    (link ".config/systemd/user/fcitx5-cosmic-theme.path" ./fcitx5/fcitx5-cosmic-theme.path)
+    # Enabled the way `systemctl --user enable` would: links in the target's wants.
+    (link ".config/systemd/user/default.target.wants/fcitx5-cosmic-theme.service" ./fcitx5/fcitx5-cosmic-theme.service)
+    (link ".config/systemd/user/default.target.wants/fcitx5-cosmic-theme.path" ./fcitx5/fcitx5-cosmic-theme.path)
   ];
 }
