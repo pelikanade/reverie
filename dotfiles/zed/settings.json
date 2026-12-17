@@ -175,9 +175,6 @@
     "cursor_shape": "bar",
     "scrollbar": {
       "show": "never"
-    },
-    "shell": {
-      "program": "/usr/bin/fish"
     }
   },
   "theme": {

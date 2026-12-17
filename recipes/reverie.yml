@@ -11,8 +11,7 @@ modules:
 
   # The desktop layer: COSMIC, input method, desktop apps and theming.
   # COSMIC's own settings are left to the initial-setup wizard and the user.
-  # cosmic-term stays: cosmic-session requires it. ghostty is still the
-  # default terminal through xdg-terminals.list.
+  # cosmic-term is the only terminal, so xdg-terminal-exec needs no list.
   - type: dnf
     repos:
       files:
@@ -67,18 +66,15 @@ modules:
         - https://downloads.1password.com/linux/keys/1password.asc
     install:
       packages:
-        - fish
         - gh
         - terra-release
         - starship
-        - ghostty
         - zed
         - neovim
         - ripgrep
         - atuin
         - zoxide
         - lazygit
-        - webkit2gtk4.1
         - direnv
         - fuse-libs
         - eza
@@ -115,19 +111,6 @@ modules:
   - type: hjem
     source: local
     flake: github:pelikanade/reverie
-
-  - type: default-flatpaks
-    configurations:
-      - scope: system
-        install:
-          - org.telegram.desktop
-      - scope: system
-        repo:
-          url: https://pelikanade.github.io/com.larksuite.suite/lark.flatpakrepo
-          name: lark
-          title: Lark Flatpak Repository
-        install:
-          - com.larksuite.suite
 
   - type: fonts
     fonts:
