@@ -75,6 +75,9 @@ in
     # fcitx5's settings write these back, so they are copies.
     (copy ".config/fcitx5/config" ./fcitx5/config)
     (copy ".config/fcitx5/conf/classicui.conf" ./fcitx5/classicui.conf)
+    # COSMIC's settings write the shortcuts back, so they are copies.
+    (copy ".config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom" ./cosmic/shortcuts-custom.ron)
+    (copy ".config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/system_actions" ./cosmic/shortcuts-system-actions.ron)
     (link ".local/bin/fcitx5-cosmic-theme" ./fcitx5/cosmic-theme.py)
     (link ".config/systemd/user/fcitx5-cosmic-theme.service" ./fcitx5/fcitx5-cosmic-theme.service)
     (link ".config/systemd/user/fcitx5-cosmic-theme.path" ./fcitx5/fcitx5-cosmic-theme.path)
