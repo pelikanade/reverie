@@ -19,10 +19,7 @@
     {
       packages.${system}.hjem = hjem.packages.${system}.hjem;
 
-      hjemConfigurations.pelikanade.manifest = import ./dotfiles {
-        inherit pkgs;
-        inherit (nixpkgs) lib;
-      };
+      hjemConfigurations.pelikanade.manifest = import ./dotfiles;
 
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
