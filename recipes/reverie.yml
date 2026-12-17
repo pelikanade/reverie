@@ -110,8 +110,6 @@ modules:
         # pam_oo7 hands the login password to oo7-daemon, but nothing starts
         # the daemon: the unit ships disabled and has no D-Bus activation file.
         - oo7-daemon.service
-        - fcitx5-cosmic-theme.service
-        - fcitx5-cosmic-theme.path
         - tailscale-systray.service
 
   - type: hjem

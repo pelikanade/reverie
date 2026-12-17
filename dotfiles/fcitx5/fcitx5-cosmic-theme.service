@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate fcitx5 themes from the COSMIC theme
+
+[Service]
+Type=oneshot
+# hjem links the script read-only and not executable, so run it through python3.
+ExecStart=/usr/bin/python3 %h/.local/bin/fcitx5-cosmic-theme
+
+[Install]
+WantedBy=default.target
