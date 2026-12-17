@@ -35,6 +35,9 @@ modules:
         - fcitx5-gtk3
         - fcitx5-gtk4
         - fcitx5-qt6
+        - python3-gobject-base
+        - gtk3
+        - libX11
         - librime-lua
         - xdg-terminal-exec
         - tela-icon-theme
@@ -103,6 +106,9 @@ modules:
         - sing-box-daemon.service
     user:
       enabled:
+        - fcitx5-cosmic-theme.service
+        - fcitx5-cosmic-theme.path
+        - cosmic-xft-dpi.service
         # pam_oo7 hands the login password to oo7-daemon, but nothing starts
         # the daemon: the unit ships disabled and has no D-Bus activation file.
         - oo7-daemon.service

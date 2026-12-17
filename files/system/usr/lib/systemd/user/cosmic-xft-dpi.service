@@ -1,0 +1,14 @@
+[Unit]
+Description=Supply the missing Xft.dpi for COSMIC XWayland clients
+After=graphical-session.target
+Before=app-org.fcitx.Fcitx5@autostart.service
+ConditionEnvironment=DISPLAY
+ConditionEnvironment=XDG_CURRENT_DESKTOP=COSMIC
+
+[Service]
+Type=oneshot
+Environment=GDK_BACKEND=x11
+ExecStart=/usr/bin/python3 /usr/libexec/cosmic-xft-dpi
+
+[Install]
+WantedBy=xdg-desktop-autostart.target

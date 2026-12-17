@@ -1,5 +1,6 @@
 [Unit]
 Description=Regenerate fcitx5 themes when the COSMIC theme changes
+PartOf=graphical-session.target
 
 [Path]
 PathChanged=%h/.config/cosmic/com.system76.CosmicTheme.Dark/v2
@@ -9,4 +10,4 @@ TriggerLimitIntervalSec=2s
 TriggerLimitBurst=20
 
 [Install]
-WantedBy=default.target
+WantedBy=cosmic-session.target
