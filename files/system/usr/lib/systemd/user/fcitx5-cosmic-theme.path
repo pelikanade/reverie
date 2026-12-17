@@ -1,0 +1,12 @@
+[Unit]
+Description=Regenerate fcitx5 themes when the COSMIC theme changes
+
+[Path]
+PathChanged=%h/.config/cosmic/com.system76.CosmicTheme.Dark/v2
+PathChanged=%h/.config/cosmic/com.system76.CosmicTheme.Light/v2
+MakeDirectory=yes
+TriggerLimitIntervalSec=2s
+TriggerLimitBurst=20
+
+[Install]
+WantedBy=default.target

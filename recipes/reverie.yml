@@ -9,9 +9,8 @@ modules:
   - type: akmods
     nvidia-driver: nvidia-open
 
-  # The desktop layer: COSMIC, input method, desktop apps and theming. It goes
-  # in before the files module, so the defaults under
-  # files/system/usr/share/cosmic land on top of what the COSMIC packages ship.
+  # The desktop layer: COSMIC, input method, desktop apps and theming.
+  # COSMIC's own settings are left to the initial-setup wizard and the user.
   # cosmic-term stays: cosmic-session requires it. ghostty is still the
   # default terminal through xdg-terminals.list.
   - type: dnf
@@ -108,6 +107,11 @@ modules:
         - sing-box-daemon.service
     user:
       enabled:
+        # pam_oo7 hands the login password to oo7-daemon, but nothing starts
+        # the daemon: the unit ships disabled and has no D-Bus activation file.
+        - oo7-daemon.service
+        - fcitx5-cosmic-theme.service
+        - fcitx5-cosmic-theme.path
         - tailscale-systray.service
 
   - type: hjem

@@ -1,0 +1,9 @@
+[Unit]
+Description=Generate fcitx5 themes from the COSMIC theme
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/fcitx5-cosmic-theme
+
+[Install]
+WantedBy=default.target
