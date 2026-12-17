@@ -1,9 +1,0 @@
-// Changes to COSMIC's default shortcuts
-// (/usr/share/cosmic/com.system76.CosmicSettings.Shortcuts/v1/defaults).
-// A binding here replaces the default one; Disable removes a default.
-{
-    (modifiers: [Super, Shift], key: "s"): System(Screenshot),
-
-    (modifiers: [Super], key: "c"): Close,
-    (modifiers: [Super], key: "q"): Disable,
-}
