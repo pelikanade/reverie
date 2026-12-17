@@ -27,7 +27,7 @@ in
 {
   version = 3;
   files = [
-    (link ".config/starship.toml" ./starship.toml)
+    (link ".bashrc.d/starship.sh" ./bash/starship.sh)
     # Zed writes its settings back from the UI, so they are copies, not links.
     (copy ".config/zed/settings.json" ./zed/settings.json)
     (copy ".config/zed/keymap.json" ./zed/keymap.json)
