@@ -6,10 +6,4 @@
 
     (modifiers: [Super], key: "c"): Close,
     (modifiers: [Super], key: "q"): Disable,
-
-    (modifiers: [Super], key: "d"): System(Launcher),
-    (modifiers: [Super], key: "slash"): System(AppLibrary),
-
-    (modifiers: [Super]): System(WorkspaceOverview),
-    (modifiers: [Super], key: "w"): Disable,
 }
