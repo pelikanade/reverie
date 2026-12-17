@@ -72,7 +72,8 @@ in
     (link ".config/lazygit/config.yml" ./lazygit/config.yml)
     (link ".config/atuin/config.toml" ./atuin/config.toml)
     (link ".config/nvim/init.lua" ./nvim/init.lua)
-    # fcitx5's settings write classicui.conf back, so it is a copy.
+    # fcitx5's settings write these back, so they are copies.
+    (copy ".config/fcitx5/config" ./fcitx5/config)
     (copy ".config/fcitx5/conf/classicui.conf" ./fcitx5/classicui.conf)
     (link ".local/bin/fcitx5-cosmic-theme" ./fcitx5/cosmic-theme.py)
     (link ".config/systemd/user/fcitx5-cosmic-theme.service" ./fcitx5/fcitx5-cosmic-theme.service)
