@@ -1,0 +1,5 @@
+{
+    (modifiers: [Super, Shift], key: "s"): System(Screenshot),
+    (modifiers: [Shift], key: "Print"): Spawn("cosmic-screenshot --interactive=false"),
+    (modifiers: [Super, Shift], key: "p"): Spawn("cosmic-screenshot --interactive=false"),
+}
