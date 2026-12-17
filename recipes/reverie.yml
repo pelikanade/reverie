@@ -9,11 +9,15 @@ modules:
   - type: akmods
     nvidia-driver: nvidia-open
 
-  # The desktop goes in before the files module, so the defaults under
+  # The desktop layer: COSMIC, input method, desktop apps and theming. It goes
+  # in before the files module, so the defaults under
   # files/system/usr/share/cosmic land on top of what the COSMIC packages ship.
   # cosmic-term stays: cosmic-session requires it. ghostty is still the
   # default terminal through xdg-terminals.list.
   - type: dnf
+    repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
     group-install:
       packages:
         - cosmic-desktop
@@ -24,6 +28,22 @@ modules:
         - firefox-langpacks
         # fcitx5 replaces ibus: cosmic-comp only speaks input-method-v2.
         - ibus*
+    install:
+      packages:
+        - fcitx5
+        - fcitx5-autostart
+        - fcitx5-rime
+        - fcitx5-configtool
+        - fcitx5-gtk3
+        - fcitx5-gtk4
+        - fcitx5-qt6
+        - librime-lua
+        - xdg-terminal-exec
+        - tela-icon-theme
+        - cosmic-viewer
+        - cosmic-ext-tweaks
+        - cosmic-ext-applet-clipboard-manager
+        - cosmic-ext-applet-system-monitor
 
   - type: files
     files:
@@ -44,8 +64,6 @@ modules:
 
   - type: dnf
     repos:
-      files:
-        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
       keys:
         - https://downloads.1password.com/linux/keys/1password.asc
     install:
@@ -55,26 +73,12 @@ modules:
         - terra-release
         - starship
         - ghostty
-        - xdg-terminal-exec
         - zed
         - neovim
         - ripgrep
         - atuin
         - zoxide
         - lazygit
-        - fcitx5
-        - fcitx5-autostart
-        - fcitx5-rime
-        - fcitx5-configtool
-        - fcitx5-gtk3
-        - fcitx5-gtk4
-        - fcitx5-qt6
-        - librime-lua
-        - tela-icon-theme
-        - cosmic-viewer
-        - cosmic-ext-tweaks
-        - cosmic-ext-applet-clipboard-manager
-        - cosmic-ext-applet-system-monitor
         - webkit2gtk4.1
         - direnv
         - fuse-libs
