@@ -21,8 +21,16 @@ CONFIG_DIRS = [
 ]
 THEMES = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share")) / "fcitx5/themes"
 
-SHADOW = 10  # room around the panel for the drop shadow, in px
+SHADOW = 0  # room around the panel for a drop shadow, in px; 0 keeps the
+# popup surface the size of the panel
 BORDER = 1
+# cosmic-comp shifts and does not clip ext-background-effect blur regions
+# (https://github.com/pop-os/cosmic-comp/issues/3159), which smears a blurred
+# band past the panel's right and bottom edges. Until that is fixed the panel
+# is drawn without blur, a little more opaque than COSMIC's frosted color so
+# text behind it does not show through.
+BLUR = False
+UNBLURRED_ALPHA = 0.9
 
 
 def read_key(theme: str, key: str) -> str | None:
@@ -129,6 +137,8 @@ def generate(theme: str) -> None:
     dark = theme == "Dark"
 
     panel_fill = field(frosted, "base")
+    if not BLUR:
+        panel_fill = with_alpha(panel_fill, max(rgba(panel_fill)[1], UNBLURRED_ALPHA))
     text = field(background, "on")
     accent_base = field(accent, "base")
     accent_on = field(accent, "on")
@@ -168,7 +178,7 @@ NormalColor={fcitx_color(text)}
 HighlightCandidateColor={fcitx_color(accent_on)}
 HighlightColor={fcitx_color(accent_on)}
 HighlightBackgroundColor={fcitx_color(accent_base)}
-EnableBlur=True
+EnableBlur={BLUR}
 BlurMask=mask.svg
 PageButtonAlignment=Last Candidate
 
@@ -235,7 +245,7 @@ Bottom=4
 [Menu]
 NormalColor={fcitx_color(text)}
 HighlightCandidateColor={fcitx_color(text)}
-EnableBlur=True
+EnableBlur={BLUR}
 BlurMask=mask.svg
 
 [Menu/Background]
