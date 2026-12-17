@@ -75,7 +75,6 @@ modules:
         - atuin
         - zoxide
         - lazygit
-        - webkit2gtk4.1
         - direnv
         - fuse-libs
         - eza
@@ -112,19 +111,6 @@ modules:
   - type: hjem
     source: local
     flake: github:pelikanade/reverie
-
-  - type: default-flatpaks
-    configurations:
-      - scope: system
-        install:
-          - org.telegram.desktop
-      - scope: system
-        repo:
-          url: https://pelikanade.github.io/com.larksuite.suite/lark.flatpakrepo
-          name: lark
-          title: Lark Flatpak Repository
-        install:
-          - com.larksuite.suite
 
   - type: fonts
     fonts:
