@@ -320,10 +320,11 @@ Bottom={HIGHLIGHT_Y}
 def main() -> None:
     for theme in ("Dark", "Light"):
         generate(theme)
-    # Ask a running fcitx5 to reload the theme; nothing to do if it is not up.
+    # This can run before Wayland is ready. Never start fcitx5 via D-Bus:
+    # the desktop autostart entry will launch it with the display environment.
     subprocess.run(
-        ["dbus-send", "--session", "--type=method_call", "--dest=org.fcitx.Fcitx5",
-         "/controller", "org.fcitx.Fcitx.Controller1.ReloadAddonConfig", "string:classicui"],
+        ["busctl", "--user", "--auto-start=no", "call", "org.fcitx.Fcitx5",
+         "/controller", "org.fcitx.Fcitx.Controller1", "ReloadAddonConfig", "s", "classicui"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
     )
 
