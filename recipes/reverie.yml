@@ -2,34 +2,12 @@
 name: reverie
 description: the quiet workstation
 
-base-image: ghcr.io/ublue-os/kinoite-main
+base-image: ghcr.io/ublue-os/silverblue-main
 image-version: 45
 
 modules:
   - type: akmods
     nvidia-driver: nvidia-open
-
-  - type: dnf
-    repos:
-      files:
-        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
-    remove:
-      packages:
-        - nvtop
-    install:
-      packages:
-        - fcitx5
-        - kcm-fcitx5
-        - fcitx5-rime
-        - fcitx5-gtk3
-        - fcitx5-gtk4
-        - fcitx5-qt5
-        - fcitx5-qt6
-        - librime-lua
-        - xdg-terminal-exec
-        - gwenview
-        - okular
-        - haruna
 
   - type: files
     files:
@@ -50,25 +28,37 @@ modules:
 
   - type: dnf
     repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
       keys:
         - https://downloads.1password.com/linux/keys/1password.asc
     install:
       packages:
+        - fish
         - gh
         - terra-release
         - starship
+        - ghostty
+        - xdg-terminal-exec
         - zed
         - neovim
         - ripgrep
         - atuin
         - zoxide
         - lazygit
+        - ibus-rime
+        - librime-lua
+        - tela-icon-theme
+        - loupe
+        - gnome-tweaks
+        - webkit2gtk4.1
         - direnv
         - fuse-libs
         - eza
         - fastfetch
         - du-dust
         - duf
+        - fzf
         - fd-find
         - git-lfs
         - tailscale
@@ -77,10 +67,15 @@ modules:
         - 1password
         - 1password-cli
         - https://github.com/SagerNet/sing-box/releases/download/v1.14.4/SFL-1.14.4-x86_64.rpm
+    remove:
+      packages:
+        - nvtop
+        - firefox
+        - firefox-langpacks
+        - ptyxis
 
   - type: script
     scripts:
-      - fcitx5-breeze.sh
       - rime-ice.sh
 
   - type: systemd
@@ -95,6 +90,33 @@ modules:
   - type: hjem
     source: local
     flake: github:pelikanade/reverie
+
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        install:
+          - com.mattjakeman.ExtensionManager
+          - org.telegram.desktop
+      - scope: system
+        repo:
+          url: https://pelikanade.github.io/com.larksuite.suite/lark.flatpakrepo
+          name: lark
+          title: Lark Flatpak Repository
+        install:
+          - com.larksuite.suite
+
+  - type: gnome-extensions
+    install:
+      - 615 # AppIndicator and KStatusNotifierItem Support
+      - 3193 # Blur my Shell
+      - 517 # Caffeine
+      - 4839 # Clipboard History
+      - 6807 # System Monitor
+      - 307 # Dash to Dock
+
+  - type: gschema-overrides
+    include:
+      - zz1-gnome.gschema.override
 
   - type: fonts
     fonts:

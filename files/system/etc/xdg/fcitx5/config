@@ -1,4 +1,0 @@
-[Behavior]
-# No popup with the input method name when switching or activating it.
-ShowInputMethodInformation=False
-ShowFirstInputMethodInformation=False
