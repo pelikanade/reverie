@@ -2,7 +2,7 @@
 name: reverie
 description: the quiet workstation
 
-base-image: ghcr.io/ublue-os/base-main
+base-image: ghcr.io/ublue-os/kinoite-main
 image-version: 45
 
 modules:
@@ -13,35 +13,23 @@ modules:
     repos:
       files:
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
-    group-install:
-      packages:
-        - cosmic-desktop
     remove:
       packages:
         - nvtop
-        - firefox
-        - firefox-langpacks
-        - ibus*
     install:
       packages:
         - fcitx5
-        - fcitx5-autostart
+        - kcm-fcitx5
         - fcitx5-rime
-        - fcitx5-configtool
         - fcitx5-gtk3
         - fcitx5-gtk4
         - fcitx5-qt5
         - fcitx5-qt6
-        - python3-gobject-base
-        - gtk3
-        - libX11
         - librime-lua
         - xdg-terminal-exec
-        - tela-icon-theme
-        - cosmic-viewer
-        - cosmic-ext-tweaks
-        - cosmic-ext-applet-clipboard-manager
-        - cosmic-ext-applet-system-monitor
+        - gwenview
+        - okular
+        - haruna
 
   - type: files
     files:
@@ -81,7 +69,6 @@ modules:
         - fastfetch
         - du-dust
         - duf
-        - fzf
         - fd-find
         - git-lfs
         - tailscale
@@ -93,20 +80,16 @@ modules:
 
   - type: script
     scripts:
+      - fcitx5-breeze.sh
       - rime-ice.sh
 
   - type: systemd
     system:
       enabled:
-        - cosmic-greeter.service
         - tailscaled.service
         - sing-box-daemon.service
     user:
       enabled:
-        - fcitx5-cosmic-theme.service
-        - fcitx5-cosmic-theme.path
-        - cosmic-xft-dpi.service
-        - oo7-daemon.service
         - tailscale-systray.service
 
   - type: hjem
